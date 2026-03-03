@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DataQuest - Online Quiz System for Data Science Students">
+  <title>DataQuest - Online Quiz System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page-container" id="loginPage">
+    <h1 class="site-title">🧠 DataQuest</h1>
+    <p class="site-subtitle">Online Quiz System</p>
+
+    <div class="card login-card">
+      <h2>Login</h2>
+      <p class="hint">Sign in to start your quiz</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter your username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+        <p class="error-msg" id="loginError">Invalid username or password!</p>
+        <button type="submit" class="btn btn-primary" id="loginBtn">Start Quiz ▶</button>
+      </form>
+
+      <p class="demo-hint">
+        Demo login: <strong>admin</strong> / <strong>admin123</strong>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Valid users
+    var validUsers = [
+      { username: 'admin', password: 'admin123' },
+      { username: 'student', password: 'student123' },
+      { username: 'tanveer', password: 'tanveer123' }
+    ];
+
+    var loginForm = document.getElementById('loginForm');
+    var loginError = document.getElementById('loginError');
+
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var username = document.getElementById('username').value.trim().toLowerCase();
+      var password = document.getElementById('password').value;
+
+      var user = null;
+      for (var i = 0; i < validUsers.length; i++) {
+        if (validUsers[i].username === username && validUsers[i].password === password) {
+          user = validUsers[i];
+          break;
+        }
+      }
+
+      if (user) {
+        sessionStorage.setItem('quizUser', username);
+        window.location.href = 'quiz.html';
+      } else {
+        loginError.style.display = 'block';
+        document.getElementById('password').value = '';
+        setTimeout(function() {
+          loginError.style.display = 'none';
+        }, 3000);
+      }
+    });
+  </script>
+
+</body>
+</html>

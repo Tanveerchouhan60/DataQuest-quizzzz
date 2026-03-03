@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DataQuest Quiz - Test your Data Science knowledge">
+    <title>DataQuest - Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="quiz-header">
+        <div class="logo">🧠 DataQuest</div>
+        <div class="score-display" id="scoreDisplay">
+            ⭐ Score: <span id="currentScore">0</span> / <span id="totalQuestions">0</span>
+        </div>
+        <div class="user-info">
+            Hello, <span id="userGreeting">Student</span>
+        </div>
+    </header>
+
+    <!-- Category Selection -->
+    <section class="category-section" id="categorySection">
+        <h2>Choose Your Category</h2>
+        <p class="desc">Pick a topic to begin your quiz — 5 questions each with a 15-second timer!</p>
+        <div class="category-grid" id="categoryGrid">
+            <!-- Filled by JS -->
+        </div>
+    </section>
+
+    <!-- Quiz Content -->
+    <section class="quiz-content" id="quizContent">
+        <!-- Progress -->
+        <div class="progress-container">
+            <div class="progress-info">
+                <span class="question-counter">Question <span id="qNum">1</span> of <span id="qTotal">5</span></span>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span class="category-label" id="catLabel"></span>
+                    <span class="timer-box" id="timerBox">⏱ 15s</span>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-card">
+            <span class="question-badge" id="questionBadge">Python Programming</span>
+            <h3 class="question-text" id="questionText"></h3>
+            <div class="options-list" id="optionsList">
+                <!-- Filled by JS -->
+            </div>
+            <div class="explanation" id="explanation">
+                <strong>💡 Explanation:</strong> <span id="explanationText"></span>
+            </div>
+        </div>
+
+        <!-- Next Button -->
+        <div class="next-btn-container" id="nextBtnContainer">
+            <button class="btn btn-primary" id="nextBtn" style="width: auto;">Next Question →</button>
+        </div>
+    </section>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>

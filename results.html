@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DataQuest Quiz Results - See your performance">
+    <title>DataQuest - Results</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="results-page">
+        <h1 class="site-title">🧠 DataQuest</h1>
+
+        <div class="results-card">
+            <div class="result-emoji" id="resultEmoji">🏆</div>
+            <h2 id="resultTitle">Quiz Complete!</h2>
+            <p class="result-subtitle" id="resultSubtitle">Here's how you performed</p>
+
+            <!-- Score Box -->
+            <div class="score-box" id="scoreBox">
+                <div class="score-value" id="scoreValue">0</div>
+                <div class="score-total" id="scoreTotal">out of 20</div>
+            </div>
+
+            <!-- Category Breakdown -->
+            <div class="category-breakdown" id="categoryBreakdown">
+                <h3>📋 Category Breakdown</h3>
+                <!-- Filled by JS -->
+            </div>
+
+            <!-- Actions -->
+            <div class="result-actions">
+                <button class="btn btn-success" onclick="window.location.href='quiz.html'">Play Again 🔄</button>
+                <button class="btn btn-secondary" onclick="logout()">Logout 👋</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check Auth
+        var currentUser = sessionStorage.getItem('quizUser');
+        if (!currentUser) {
+            window.location.href = 'index.html';
+        }
+
+        // Load Results
+        var results = JSON.parse(sessionStorage.getItem('quizResults') || '{}');
+        var totalScore = results.totalScore || 0;
+        var totalQuestions = results.totalQuestions || 20;
+        var categoryScores = results.categoryScores || {};
+
+        window.addEventListener('load', function () {
+            // Set score
+            document.getElementById('scoreValue').textContent = totalScore;
+            document.getElementById('scoreTotal').textContent = 'out of ' + totalQuestions;
+
+            // Set score box color
+            var percentage = totalScore / totalQuestions;
+            var scoreBox = document.getElementById('scoreBox');
+            if (percentage >= 0.7) {
+                scoreBox.className = 'score-box great';
+            } else if (percentage >= 0.4) {
+                scoreBox.className = 'score-box good';
+            } else {
+                scoreBox.className = 'score-box low';
+            }
+
+            // Set emoji and message
+            var emoji = document.getElementById('resultEmoji');
+            var title = document.getElementById('resultTitle');
+            var subtitle = document.getElementById('resultSubtitle');
+
+            if (percentage >= 0.9) {
+                emoji.textContent = '🏆';
+                title.textContent = 'Outstanding!';
+                subtitle.textContent = "You're a Data Science rockstar!";
+            } else if (percentage >= 0.7) {
+                emoji.textContent = '🎉';
+                title.textContent = 'Great Job!';
+                subtitle.textContent = 'You have strong Data Science foundations!';
+            } else if (percentage >= 0.5) {
+                emoji.textContent = '👍';
+                title.textContent = 'Good Effort!';
+                subtitle.textContent = "Keep practicing and you'll ace it next time!";
+            } else {
+                emoji.textContent = '📚';
+                title.textContent = 'Keep Learning!';
+                subtitle.textContent = "Review the topics and try again — you've got this!";
+            }
+
+            // Category breakdown
+            renderBreakdown();
+        });
+
+        function renderBreakdown() {
+            var container = document.getElementById('categoryBreakdown');
+            var categories = [
+                { id: 'python', name: 'Python Programming', icon: '🐍' },
+                { id: 'statistics', name: 'Statistics & Probability', icon: '📊' },
+                { id: 'datascience', name: 'Data Science Fundamentals', icon: '🧠' },
+                { id: 'mathematics', name: 'Mathematics', icon: '🔢' }
+            ];
+
+            var html = '<h3>📋 Category Breakdown</h3>';
+            for (var i = 0; i < categories.length; i++) {
+                var cat = categories[i];
+                var score = categoryScores[cat.id] || 0;
+                var isPerfect = score === 5;
+                html += '<div class="breakdown-item">';
+                html += '  <div class="cat-info">';
+                html += '    <span class="cat-icon">' + cat.icon + '</span>';
+                html += '    <span class="cat-name">' + cat.name + '</span>';
+                html += '  </div>';
+                html += '  <span class="cat-score' + (isPerfect ? ' perfect' : '') + '">' + score + ' / 5</span>';
+                html += '</div>';
+            }
+            container.innerHTML = html;
+        }
+
+        function logout() {
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+
+</body>
+
+</html>
